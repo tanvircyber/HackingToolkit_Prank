@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Hacking Toolkit</title>
+<!-- Put rick.mp4 (H.264 + AAC) next to this file. If it is missing, the app falls back to the YouTube link. -->
+<style>
+:root{--bg:#04070a;--pn:#0a1318;--ln:#15303a;--g:#00ff9c;--r:#ff3860;--y:#ffd23f;--c:#35e0ff;--t:#b9ffe3;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--t);font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;overflow:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);z-index:90}
+.scr{position:fixed;inset:0;display:none;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px calc(env(safe-area-inset-bottom,0px) + 10px)}
+.scr.on{display:flex}
+button{font:inherit;color:inherit;border:0;background:none}
+.big{width:100%;padding:15px;border-radius:6px;background:var(--g);color:#03130c;font-weight:800;font-size:15px;letter-spacing:.08em}
+.big:disabled{background:#16302a;color:#4c7a69}
+h1{margin:0;font-size:22px;letter-spacing:.14em;color:var(--g);text-shadow:0 0 12px rgba(0,255,156,.5)}
+h1 span{color:var(--r);margin-left:8px}
+.chips{display:flex;gap:6px;margin:8px 0 12px}.chips b{border:1px solid var(--ln);padding:2px 8px;border-radius:99px;font-size:11px;color:var(--g)}
+#bt{flex:1;margin:0;white-space:pre-wrap;color:var(--g)}
+#grid{flex:1;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+.card{text-align:left;background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:3px}
+.card:active{border-color:var(--g);background:#0d2019}
+.card i{font-style:normal;font-size:26px}.card strong{font-size:14px;color:#fff}.card small{color:#6fa592;font-size:11px}
+.card em{font-style:normal;font-size:10px;color:var(--c)}.card.bt em{color:var(--y)}.card.mx em{color:var(--r)}
+footer{padding-top:8px;color:#4c7a69;font-size:11px;text-align:center}
+.bar{display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px solid var(--ln)}
+#back{font-size:22px;color:var(--g);padding:2px 8px}#tt{font-weight:800;font-size:16px;color:#fff}#tdesc{margin-left:auto;font-size:11px;color:#6fa592;text-align:right}
+#viz{display:none;justify-content:center;padding:8px 0 0}
+.radar{width:150px;height:150px;border-radius:50%;position:relative;border:1px solid var(--g);background:repeating-radial-gradient(circle,transparent 0 24px,rgba(0,255,156,.22) 25px);overflow:hidden}
+.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(0,255,156,.55),transparent 28%);animation:sp 2.2s linear infinite}
+.fast .sweep{animation-duration:.7s}.fast{border-color:var(--r)}
+@keyframes sp{to{transform:rotate(360deg)}}
+.dot{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--y);box-shadow:0 0 8px var(--y);animation:pop .4s}
+.dot.s{background:var(--r);box-shadow:0 0 10px var(--r)}
+@keyframes pop{from{transform:scale(4);opacity:0}}
+.map{width:100%;height:120px;border:1px solid var(--ln);border-radius:6px;position:relative;background:radial-gradient(circle,rgba(0,255,156,.35) 1px,transparent 1.5px) 0 0/14px 14px}
+.pin{position:absolute;font-size:22px;transition:all .5s;filter:drop-shadow(0 0 6px var(--r))}
+#inpw{display:none;padding-top:8px}#inp{width:100%;padding:11px;background:var(--pn);border:1px solid var(--g);border-radius:6px;color:var(--g);font:inherit;-webkit-user-select:text;user-select:text}
+#list{max-height:30%;min-height:44px;overflow:auto;padding:8px 0;display:flex;flex-direction:column;gap:6px}
+.it{display:flex;align-items:center;gap:8px;padding:9px 10px;background:var(--pn);border:1px solid var(--ln);border-radius:6px;animation:pop .3s}
+.it b{color:#fff;font-weight:600}.it small{color:#6fa592;margin-left:auto;text-align:right}.it.ok{border-color:var(--g);background:#0d2a1e}.it.lock{pointer-events:none}.it .sg{color:var(--c);font-size:11px}
+#pw{padding:4px 0 6px}.row{display:flex;justify-content:space-between;font-size:12px}.s{color:#6fa592;font-size:11px;margin-top:4px}
+.pb{height:9px;background:#0e1c21;border-radius:5px;overflow:hidden;margin-top:4px}.pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g),var(--c));box-shadow:0 0 10px var(--g)}
+#log{flex:1;overflow:auto;background:#020405;border:1px solid var(--ln);border-radius:6px;padding:8px;font-size:11.5px;min-height:70px}
+#log div{white-space:pre-wrap;word-break:break-all}.e{color:var(--r)}.o{color:var(--g)}.i{color:#8fd8c4}
+.act{display:flex;gap:8px;padding-top:10px}#ab{padding:0 14px;border:1px solid var(--r);border-radius:6px;color:var(--r)}
+#fx{position:fixed;inset:0;display:none;align-items:center;justify-content:center;text-align:center;z-index:50;background:rgba(0,0,0,.88);font-size:clamp(24px,8vw,44px);font-weight:900;letter-spacing:.1em;padding:20px}
+body.gl{animation:gl .14s infinite}
+@keyframes gl{25%{transform:translate(-6px,3px);filter:hue-rotate(90deg)}50%{transform:translate(5px,-4px);filter:invert(1)}75%{transform:translate(-3px,-5px);filter:hue-rotate(200deg)}}
+#vid{position:fixed;inset:0;background:#000;display:none;z-index:70}#v{width:100%;height:100%;object-fit:contain}
+#end,#tap{position:absolute;inset:0;display:none;flex-direction:column;gap:16px;align-items:center;justify-content:center;background:rgba(0,0,0,.8);text-align:center;font-size:22px;padding:24px}
+#end .big{width:auto;padding:14px 28px}
+#end a{color:var(--g);font-size:16px;letter-spacing:.06em;text-decoration:underline;padding:6px}
+#end,#tap{z-index:5}
+#gifs{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.g{position:absolute;height:auto;border-radius:10px;transition:opacity .4s;transform:rotate(var(--r,0deg));animation:gp .35s ease-out both}
+@keyframes gp{from{transform:scale(0) rotate(var(--r,0deg));opacity:0}to{transform:scale(1) rotate(var(--r,0deg));opacity:1}}
+#ban{position:absolute;left:0;right:0;top:0;z-index:2;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px;background:rgba(0,0,0,.65);text-align:center;font-size:13px;color:#fff}
+#ban a{color:var(--g);text-decoration:underline;padding:4px}
+</style></head><body>
+
+<div id="boot" class="scr on"><pre id="bt"></pre><button id="enter" class="big" hidden>TAP TO ENTER</button></div>
+
+<div id="home" class="scr">
+  <h1>Hacking<span>TOOLKIT</span></h1>
+  <div class="chips"><b>root ✓</b><b>wlan0mon ✓</b><b>hci0 ✓</b></div>
+  <div id="grid"></div>
+  <footer>9 modules loaded · v2.4.1 · authorized testing only</footer>
+</div>
+
+<div id="tool" class="scr">
+  <div class="bar"><button id="back">←</button><div id="tt"></div><span id="tdesc"></span></div>
+  <div id="viz"></div>
+  <div id="inpw"><input id="inp" autocomplete="off" spellcheck="false"></div>
+  <div id="list"></div>
+  <div id="pw"><div class="row"><span id="pl">Idle</span><span id="pp">0%</span></div><div class="pb"><i id="pf"></i></div><div class="row s"><span id="s1"></span><span id="s2"></span></div></div>
+  <div id="log"></div>
+  <div class="act"><button id="go" class="big"></button><button id="ab" hidden>ABORT</button></div>
+</div>
+
+<div id="fx"></div>
+<div id="vid"><video id="v" src="rick.mp4" playsinline preload="auto"></video>
+  <div id="gifs"></div>
+  <div id="ban">😎 You just got Rickrolled by Tanvir · <a href="https://tanvircyber.github.io">tanvircyber.github.io</a></div>
+  <div id="end"><div>😎 You just got Rickrolled<br>by Tanvir</div><a href="https://tanvircyber.github.io">tanvircyber.github.io</a><button class="big" onclick="location.reload()">AGAIN?</button></div>
+  <div id="tap">TAP TO CONTINUE</div></div>
+
+<script>
+const $=s=>document.querySelector(s),sleep=ms=>new Promise(r=>setTimeout(r,ms)),rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],R=(n,l)=>Array(n).fill(l);
+const K=1.3; /* suspense multiplier: raise it for longer attacks */
+/* ---------- sound (all generated, no files) ---------- */
+let AC;const au=()=>{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume()};
+function bp(f,d,ty='square',v=.05,w=0){try{au();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+w;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function nz(d,v=.2){try{au();const n=AC.sampleRate*d,b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const s=AC.createBufferSource(),g=AC.createGain();g.gain.value=v;s.buffer=b;s.connect(g);g.connect(AC.destination);s.start()}catch(e){}}
+const S={tick:()=>bp(1800,.02,'square',.02),ping:()=>{bp(880,.15,'sine',.08);bp(1320,.2,'sine',.05,.08)},sel:()=>bp(660,.08,'triangle',.08),
+err:()=>{bp(140,.3,'sawtooth',.08);bp(110,.3,'sawtooth',.08,.12)},ok:()=>[523,659,784,1046].forEach((f,i)=>bp(f,.25,'triangle',.09,i*.1)),
+alarm:()=>{for(let i=0;i<8;i++)bp(i%2?600:900,.18,'square',.06,i*.2)},glitch:()=>{nz(.6,.25);bp(90,.6,'sawtooth',.1)},start:()=>{bp(300,.1,'square',.06);bp(600,.15,'square',.06,.08)}};
+
+/* ---------- fake data ---------- */
+const PW=['password123','iloveyou','dhaka2020','admin@123','qwerty!','bangladesh1','letmein','football99','facebook123','welcome1','cricket420','rafi@home','g0dm0de','sakib75','chittagong','abcd1234'];
+const hx=n=>Array.from({length:n},()=>(Math.random()*256|0).toString(16).padStart(2,'0')).join(':');
+const F=s=>s.replace('{t}',sel?sel[0]:'target').replace(/@mac/g,()=>hx(6)).replace(/@pw/g,()=>pick(PW)+(Math.random()<.5?(Math.random()*99|0):'')).replace(/@pin/g,()=>String(Math.floor(rnd(1e7,9.9e7)))).replace(/@ip/g,()=>[103,Math.floor(rnd(1,254)),Math.floor(rnd(1,254)),Math.floor(rnd(1,254))].join('.'));
+const T=[
+{n:'Wifite',ic:'📡',cat:'wifi',d:'Auto WPA/WPS auditor',sb:'SCAN NETWORKS',sl:['* Enabling monitor mode on wlan0','* Channel hopper started'],pk:'Tap a network to select it',go:'START ATTACK',st:['Keys tried',40,900],
+tg:[['GP-Fiber_2.4G','WPA2 · ch6','-41'],['Link3_Home_5G','WPA2/WPS · ch36','-48'],['Walton_Fiber','WPS · ch1','-55'],['Dhaka_Cafe_Free','OPEN · ch11','-62'],['TP-Link_A4F2','WPA2 · ch3','-67'],['AndroidAP_7731','WPA2 · ch9','-73']],
+ph:[['Enabling monitor mode',4,['* Killing conflicting processes','+ wlan0 → wlan0mon','* Channel hopper started']],
+['Probing {t}',6,['* Locked on channel','* Fingerprinting vendor @mac','+ 3 clients associated','* WPS: detected, not locked']],
+['WPS Pixie-Dust attack',9,['* Sending M1','* Sending M3','! Timeout waiting for M5 (retry 1/3)','* Sending M1','+ E-Hash1 / E-Hash2 captured','! Pixie-Dust failed: AP not vulnerable']],
+['Capturing WPA handshake',11,['* Deauth → client @mac','* Waiting for handshake','* Deauth → client @mac','! 0 EAPOL frames, retrying','* Deauth burst x64','+ Handshake captured (4/4 EAPOL)']],
+['Cracking with rockyou.txt',16,['+ 14,344,391 keys loaded',...R(14,'* trying @pw')]],
+['Verifying key',4,['* Validating against handshake','+ MIC verified']]],ok:'KEY FOUND for {t}'},
+{n:'Deauth Flood',ic:'💥',cat:'wifi',d:'Kick devices off WiFi',sb:'SCAN CLIENTS',sl:['* Listening for client traffic'],pk:'Tap a device to kick',go:'FLOOD DEAUTH',st:['Frames sent',200,2400],
+tg:[['Redmi Note 11','@mac','-44'],['iPhone 13','@mac','-52'],['Samsung Smart TV','@mac','-58'],['DESKTOP-K2L9','@mac','-61'],['Realme C21','@mac','-70'],['Xiaomi Mi Box','@mac','-75']],
+ph:[['Spoofing gateway BSSID',4,['* Cloning router MAC','+ BSSID spoofed']],['Flooding deauth → {t}',14,[...R(6,'* Sent 1024 deauth frames → @mac'),'! Target reassociated, boosting TX power',...R(3,'* Sent 2048 deauth frames → @mac')]],
+['Amplifying burst',8,['* Burst mode x16','* Disassoc + deauth interleaved','+ Target RSSI dropping']],['Holding {t} offline',10,['* Reassociation attempt blocked','* Reassociation attempt blocked','+ Target not responding']],['Verifying disconnect',6,['* Probe request: no reply','+ {t} disconnected']]],ok:'{t} KICKED'},
+{n:'WPS PIN Cracker',ic:'🔢',cat:'wifi',d:'Brute-force WPS PINs',sb:'FIND WPS ROUTERS',sl:['* Scanning for WPS-enabled APs'],pk:'Tap a router',go:'CRACK PIN',st:['PINs tried',1,9],
+tg:[['Link3_Home_5G','WPS 2.0 · unlocked','-48'],['Walton_Fiber','WPS 1.0 · unlocked','-55'],['Tenda_8C21','WPS 2.0 · unlocked','-64'],['ACS_Net_Home','WPS 1.0 · locked?','-71']],
+ph:[['Associating with {t}',4,['* Sending auth request','+ Associated']],['Testing PINs',24,['* Trying PIN @pin',...R(16,'* Trying PIN @pin'),'! AP rate-limiting detected','* Trying PIN @pin']],
+['Bypassing lockout',8,['* Resetting AP state','* Waiting for AP reboot','+ Lockout bypassed']],['Checksum optimisation',6,['* Narrowing keyspace to 11,000','* Trying PIN @pin','* Trying PIN @pin']],['Recovering WPA PSK',8,['+ PIN found','* Requesting M7 message','+ PSK recovered']]],ok:'WPS PIN + PSK RECOVERED'},
+{n:'Evil Twin',ic:'👥',cat:'wifi',d:'Clone an AP, harvest logins',sb:'SCAN ACCESS POINTS',sl:['* Scanning 2.4 / 5 GHz'],pk:'Tap a network to clone',go:'DEPLOY TWIN',st:['Clients caught',0,1],vz:'radar',
+tg:[['GP-Fiber_2.4G','WPA2','-41'],['Link3_Home_5G','WPA2','-48'],['Dhaka_Cafe_Free','OPEN','-62'],['TP-Link_A4F2','WPA2','-67']],
+ph:[['Cloning SSID {t}',5,['* Copying beacon frames','* Matching channel + vendor IE','+ Rogue AP broadcasting']],['Starting DHCP + DNS',6,['* dnsmasq started','+ Captive portal ready']],['Deauth original AP',8,['* Deauth → @mac','* Deauth → @mac','+ Clients leaving real AP']],
+['Waiting for victims',12,['* Listening','+ Client @mac connected','* DNS query facebook.com → spoofed','* Listening','+ Client @mac connected']],['Serving login portal',8,['* GET /login 200','* POST /login','+ Credentials captured','* GET /login 200']],['Harvesting',8,['* Parsing form data','+ 2 credentials saved to loot.txt']]],ok:'TWIN LIVE — LOOT SAVED'},
+{n:'Handshake Capture',ic:'🤝',cat:'wifi',d:'Grab WPA 4-way handshakes',sb:'SCAN NETWORKS',sl:['* Enabling monitor mode'],pk:'Tap a network',go:'CAPTURE',st:['EAPOL frames',1,4],
+tg:[['GP-Fiber_2.4G','WPA2 · 3 clients','-41'],['Link3_Home_5G','WPA2 · 2 clients','-48'],['TP-Link_A4F2','WPA2 · 1 client','-67']],
+ph:[['Locking channel',5,['* Pinning to AP channel','+ Locked']],['Deauth + listen',20,['* Deauth → @mac','* Waiting for handshake','* Waiting for handshake','* Deauth → @mac','! No EAPOL, client asleep','* Deauth burst x32','* Waiting for handshake','+ EAPOL 1/4','+ EAPOL 2/4','+ EAPOL 3/4']],
+['Validating capture',6,['+ EAPOL 4/4','* Checking MIC','+ Handshake valid']],['Saving capture',4,['* Writing capture.cap','+ Saved 1 handshake']]],ok:'HANDSHAKE CAPTURED'},
+{n:'BT Jammer',ic:'📶',cat:'bt',d:'Disrupt Bluetooth devices',sb:'START SCANNING',sl:['* Initialising hci0','* Inquiry scan started'],pk:'Tap a device to jam',go:'START JAMMING',st:['Packets/s',900,7000],vz:'radar',
+tg:[['JBL Flip 5','Speaker','-46'],['Galaxy Buds2','Earbuds','-51'],['Redmi Buds 4','Earbuds','-58'],['AirPods Pro','Earbuds','-60'],['Mi Smart Band 7','Wearable','-66'],['Realme TV 43','TV','-72'],['Unknown (BLE)','LE device','-80']],
+ph:[['Initialising HCI adapter',4,['* hci0 up','+ TX power 20 dBm']],['Reading {t}',6,['* SDP query','* Class of device read','+ Services enumerated']],['Calibrating 2.4 GHz hopping',7,['* Mapping 79 channels','* Syncing hop sequence','+ Hop pattern matched']],
+['Flooding channels 0-78',16,[...R(8,'* Jam burst on ch @pin'),'! Target retrying link, boosting',...R(5,'* Jam burst on ch @pin')]],['Boosting TX power',8,['* +3 dB','* +3 dB','+ Max power reached']],['Verifying disconnect',8,['* L2CAP ping: timeout','* L2CAP ping: timeout','+ {t} link lost']]],ok:'{t} JAMMED'},
+{n:'Speaker Hijack',ic:'🔊',cat:'bt',d:'Take over BT speakers',sb:'FIND SPEAKERS',sl:['* Scanning for A2DP sinks'],pk:'Tap a speaker to hijack',go:'HIJACK',st:['Bytes injected',900,9000],vz:'radar',
+tg:[['JBL Charge 4','A2DP','-45'],['Sony SRS-XB13','A2DP','-53'],['Mi Portable Speaker','A2DP','-59'],['boAt Stone 350','A2DP','-68'],['Soundcore Mini','A2DP','-74']],
+ph:[['Pairing request → {t}',6,['* Sending pair request','! PIN required','* Reading pairing mode']],['Bypassing PIN',9,['* Trying 0000','* Trying 1234','* Trying 9999','! Rejected, switching to legacy pairing','+ Paired without PIN']],
+['Spoofing A2DP source',8,['* Cloning source MAC @mac','* Negotiating SBC codec','+ Stream channel open']],['Taking control',10,['* Evicting current host','* Evicting current host','+ Host disconnected','+ Control acquired']],['Injecting audio stream',8,['* Buffer 128 kB','* Buffer 256 kB','+ Stream live']]],ok:'{t} HIJACKED'},
+{n:'IP Tracker',ic:'📍',cat:'mx',d:'Trace an IP to a location',sb:'RESOLVE TARGET',sl:['* Resolving target','* Querying WHOIS + ASN'],inp:'Target IP or @username',pk:'Tap the best match',go:'TRACE',st:['Hops traced',1,2],vz:'map',
+tg:[['@ip','Link3 Technologies','98%'],['@ip','Grameenphone Ltd','74%'],['@ip','Dhaka Fiber Net','61%']],
+ph:[['Resolving ISP',5,['* WHOIS lookup','+ ASN identified']],['Traceroute',10,[...R(8,'* hop → @ip  @pin ms')]],['Triangulating cell towers',8,['* Tower A signal sample','* Tower B signal sample','* Tower C signal sample','+ Position estimate within 40 m']],['Cross-referencing',8,['* Matching device fingerprint','! Proxy detected, stripping','+ Real IP confirmed']],['Locking coordinates',8,['* Refining','* Refining','+ Target located']]],ok:'TARGET LOCATED'},
+{n:'Password Cracker',ic:'🔓',cat:'mx',d:'GPU hash cracking',sb:'DETECT HASHES',sl:['* Scanning loot folder','* Reading hash files'],pk:'Tap a hash to crack',go:'CRACK',st:['Hashes tried',90000,990000],
+tg:[['MD5','32 chars','5f4d…'],['SHA-256','64 chars','8c69…'],['WPA2 PMKID','capture.cap','a1b2…'],['bcrypt $2y$10','slow hash','$2y$…'],['NTLM','Windows','31d6…']],
+ph:[['Loading GPU kernels',5,['* CUDA device #1: RTX 4090','* Compiling kernels','+ Kernels ready']],['Dictionary attack',14,['+ 14,344,391 words loaded',...R(11,'* @pw')]],['Rule-based mutation',12,[...R(9,'* @pw'),'! Candidate space exhausted for rule set','* Next rule: best64.rule']],
+['Brute-force mask ?a?a?a?a?a?a',16,[...R(13,'* @pw'),'* 62% of keyspace done']],['Recovering plaintext',6,['* Candidate hit','* Verifying','+ Plaintext recovered']]],ok:'HASH CRACKED'}];
+
+[0,2,3,4].forEach(i=>T[i].real='wifi');[5,6].forEach(i=>T[i].real='bt'); /* Deauth, IP Tracker, Cracker stay dummy */
+/* ---------- ui ---------- */
+let cur,sel,state=0,bi=0,dots=[];
+const scr=id=>{document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id==id))};
+const lg=l=>{const c=l[0],d=document.createElement('div'),t=F(l.slice(1).trim());d.className=c=='!'?'e':c=='+'?'o':'i';d.textContent='['+c+'] '+t;const L=$('#log');L.appendChild(d);while(L.children.length>90)L.firstChild.remove();L.scrollTop=1e9;c=='!'?S.err():S.tick()};
+function build(){const g=$('#grid');T.forEach((t,i)=>{const b=document.createElement('button');b.className='card '+t.cat;b.innerHTML=`<i>${t.ic}</i><strong>${t.n}</strong><small>${t.d}</small><em>${{wifi:'WiFi',bt:'Bluetooth',mx:'Network'}[t.cat]}</em>`;b.onclick=()=>{au();S.sel();openT(i)};g.appendChild(b)})}
+function openT(i){cur=T[i];sel=null;state=0;dots=[];scr('tool');$('#tt').textContent=cur.ic+' '+cur.n;$('#tdesc').textContent=cur.d;$('#list').innerHTML='';$('#log').innerHTML='';
+ $('#pl').textContent='Ready';$('#pp').textContent='0%';$('#pf').style.width=0;$('#s1').textContent='';$('#s2').textContent='';$('#ab').hidden=true;
+ const v=$('#viz');v.style.display=cur.vz?'flex':'none';v.innerHTML=cur.vz=='radar'?'<div class="radar" id="rd"><div class="sweep"></div></div>':cur.vz=='map'?'<div class="map" id="mp"></div>':'';
+ $('#inpw').style.display=cur.inp?'block':'none';$('#inp').placeholder=cur.inp||'';$('#inp').value=cur.inp?'103.'+Math.floor(rnd(10,250))+'.'+Math.floor(rnd(10,250))+'.'+Math.floor(rnd(2,250)):'';
+ const g=$('#go');g.textContent=cur.sb;g.disabled=false;lg('* '+cur.n+' ready. Press '+cur.sb+' to begin.')}
+function addItem(t){const d=document.createElement('button');d.className='it';d.innerHTML=`<b>${F(t[0])}</b><small>${F(t[1])}<br><span class="sg">${t[2].includes('%')?t[2]+' match':t[2].startsWith('-')?t[2]+' dBm':t[2]}</span></small>`;
+ d.onclick=()=>{if(state!=2)return;sel=[F(t[0])];document.querySelectorAll('.it').forEach(e=>e.classList.remove('ok'));d.classList.add('ok');S.sel();$('#go').disabled=false;
+  if(cur.vz=='radar'){dots.forEach(x=>x.classList.remove('s'));d._dot&&d._dot.classList.add('s')}
+  if(cur.vz=='map'){let p=$('#pin');if(!p){p=document.createElement('div');p.id='pin';p.className='pin';p.textContent='📍';$('#mp').appendChild(p)}p.style.left=rnd(10,85)+'%';p.style.top=rnd(10,60)+'%'}};
+ $('#list').appendChild(d);d.scrollIntoView({block:'nearest'});
+ if(cur.vz=='radar'){const a=rnd(0,6.28),r=rnd(20,68),x=document.createElement('div');x.className='dot';x.style.left=75+Math.cos(a)*r-3+'px';x.style.top=75+Math.sin(a)*r-3+'px';$('#rd').appendChild(x);d._dot=x;dots.push(x)}}
+/* Real device lists: the Android wrapper exposes window.Android.scan('wifi'|'bt') and calls window.__scan([[name,info,dBm],...]). Falls back to dummy data. */
+function nativeScan(k){return new Promise(res=>{window.__scan=r=>res(r);setTimeout(()=>res([]),15000);try{Android.scan(k)}catch(e){res([])}})}
+async function getTargets(){if(cur.real&&window.Android&&Android.scan){try{const r=(await nativeScan(cur.real)).filter(t=>t&&t[0]).slice(0,8);if(r.length)return r}catch(e){}}return cur.tg}
+async function scan(){state=1;const g=$('#go');g.disabled=true;g.textContent='SCANNING...';S.start();$('#inp').disabled=true;const tp=getTargets();
+ for(const l of cur.sl){lg(l);await sleep(800)}
+ const tg=await tp;for(const t of tg){await sleep(rnd(1000,1900));addItem(t);S.ping();lg('+ found '+F(t[0]))}
+ lg('* Scan complete: '+tg.length+' targets');state=2;$('#pl').textContent=cur.pk;g.textContent=cur.go;g.disabled=true;$('#inp').disabled=false}
+function anim(a,b,ms){return new Promise(res=>{const t0=Date.now(),id=setInterval(()=>{let k=Math.min(1,(Date.now()-t0)/ms),p=(a+(b-a)*k)*97;setP(p);if(k>=1){clearInterval(id);res()}},90)})}
+const setP=p=>{$('#pf').style.width=p+'%';$('#pp').textContent=p.toFixed(1)+'%'};
+async function attack(){state=3;const g=$('#go');g.disabled=true;g.textContent='RUNNING...';$('#ab').hidden=false;document.querySelectorAll('.it').forEach(e=>e.classList.add('lock'));$('#rd')&&$('#rd').classList.add('fast');
+ const tot=cur.ph.reduce((a,p)=>a+p[1],0);let acc=0,n1=0,t0=Date.now();const [sl,mn,mx]=cur.st;
+ const tm=setInterval(()=>{n1+=Math.floor(rnd(mn,mx));$('#s1').textContent=sl+': '+n1.toLocaleString();const s=(Date.now()-t0)/1000|0;$('#s2').textContent='Elapsed '+String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  if(cur.vz=='map'&&$('#pin')&&Math.random()<.3){$('#pin').style.left=rnd(10,85)+'%';$('#pin').style.top=rnd(10,60)+'%'}},120);
+ for(const[l,d,lines]of cur.ph){$('#pl').textContent=F(l);lg('* == '+l+' ==');const ms=d*1000*K,step=ms/(lines.length+1);
+  const lp=(async()=>{for(const x of lines){await sleep(rnd(.6,1.4)*step);lg(x);if(x[0]=='!')await sleep(900)}})();
+  await Promise.all([anim(acc/tot,(acc+d)/tot,ms),lp]);acc+=d}
+ $('#pl').textContent='Finalising';setP(99);
+ for(const x of ['* Finalising: decrypting last block','! Connection reset by peer, retrying (1/3)','* Retrying','! Timeout, retrying (2/3)','* Retrying','+ Done']){lg(x);await sleep(rnd(900,1500))}
+ clearInterval(tm);setP(100);lg('+ '+cur.ok);reveal()}
+$('#go').onclick=()=>{au();if(state==0){if(cur.inp&&!$('#inp').value.trim()){S.err();return}scan()}else if(state==2&&sel)attack()};
+$('#ab').onclick=()=>{lg('! Abort refused: process locked by kernel module')};
+$('#back').onclick=()=>{if(state==1||state==3){lg('! Cannot leave while a task is running');return}S.sel();scr('home')};
+
+/* ---------- the reveal ---------- */
+async function reveal(){const f=$('#fx');f.style.display='flex';f.style.color='var(--g)';f.style.background='rgba(0,0,0,.88)';f.textContent='✔ '+cur.ok.replace('{t}',sel?sel[0]:'').toUpperCase();S.ok();await sleep(2200);
+ f.style.color='var(--r)';f.innerHTML='⚠ SYSTEM ALERT<br><small style="font-size:.45em">kernel panic: unexpected payload</small>';document.body.classList.add('gl');S.alarm();S.glitch();await sleep(1700);
+ f.textContent='';f.style.background='#000';S.glitch();await sleep(1100);document.body.classList.remove('gl');f.style.display='none';play()}
+function play(){const w=$('#vid'),v=$('#v');w.style.display='block';try{(w.requestFullscreen||w.webkitRequestFullscreen).call(w)}catch(e){}
+ v.onerror=()=>{location.href='https://www.youtube.com/watch?v=dQw4w9WgXcQ'};v.onplaying=startGifs;v.onended=()=>{stopGifs();$('#ban').style.display='none';$('#end').style.display='flex'};v.onpause=()=>{if(!v.ended&&!v.seeking)v.play().catch(()=>{})};
+ v.play().catch(()=>{$('#tap').style.display='flex';$('#tap').onclick=()=>{$('#tap').style.display='none';v.play()}})}
+
+/* ---------- cat gifs scattered while the video plays ---------- */
+const GIFS=['gifs/cat1.gif','gifs/cat2.gif','gifs/cat3.gif']; /* edit to match the file names in your gifs folder; the Android app can also supply the list */
+let gt=null;
+function startGifs(){if(gt)return;try{if(window.Android&&Android.gifs){const l=JSON.parse(Android.gifs());if(l.length)GIFS.splice(0,GIFS.length,...l)}}catch(e){}
+ const box=$('#gifs'),drop=()=>{if(box.children.length>14||!GIFS.length)return;const im=new Image(),s=rnd(90,190);im.className='g';im.src=pick(GIFS);im.onerror=()=>im.remove();
+  im.style.cssText=`width:${s}px;left:${rnd(-5,88)}%;top:${rnd(6,85)}%;--r:${rnd(-25,25)}deg`;box.appendChild(im);
+  setTimeout(()=>{im.style.opacity=0;setTimeout(()=>im.remove(),400)},rnd(4000,7000))};
+ drop();gt=setInterval(drop,650)}
+function stopGifs(){clearInterval(gt);gt=null;$('#gifs').innerHTML=''}
+
+/* ---------- boot ---------- */
+(async()=>{build();const L=['Hacking TOOLKIT v2.4.1','','[*] checking root access ... OK','[*] loading kernel modules ... OK','[*] wlan0 monitor mode capable ... OK','[*] bluetooth hci0 ... OK','[*] loading 9 modules ...','[+] READY',''];
+ for(const l of L){$('#bt').textContent+=l+'\n';await sleep(rnd(250,600))}$('#enter').hidden=false;
+ $('#enter').onclick=()=>{au();S.start();scr('home')}})();
+</script></body></html>
