@@ -13,6 +13,10 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.graphics.Color
+import android.location.LocationManager
+import android.net.Uri
+import android.provider.Settings
+import org.json.JSONObject
 import android.net.wifi.ScanResult as WifiResult
 import android.net.wifi.WifiManager
 import android.os.Build
@@ -71,7 +75,6 @@ class MainActivity : Activity() {
         }
         web.addJavascriptInterface(Bridge(), "Android")
         web.loadUrl("file:///android_asset/index.html")
-        askPerms()
     }
 
     // ---------- permissions (asked on first launch so scans are instant later) ----------
@@ -100,6 +103,30 @@ class MainActivity : Activity() {
                     if (kind == "wifi") scanWifi() else scanBt()
                 } catch (e: Exception) {
                     done(JSONArray())
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun status(): String {
+            val perm = perms().all { checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }
+            val lm = getSystemService(Context.LOCATION_SERVICE) as LocationManager
+            val on = if (Build.VERSION.SDK_INT >= 28) lm.isLocationEnabled else true
+            return JSONObject().put("perm", perm).put("on", on).toString()
+        }
+
+        @JavascriptInterface
+        fun grant() {
+            runOnUiThread {
+                val missing = perms().filter { checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
+                val prefs = getSharedPreferences("p", MODE_PRIVATE)
+                if (missing.isEmpty()) {
+                    startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
+                } else if (prefs.getBoolean("asked", false) && missing.none { shouldShowRequestPermissionRationale(it) }) {
+                    startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+                } else {
+                    prefs.edit().putBoolean("asked", true).apply()
+                    requestPermissions(missing.toTypedArray(), 1)
                 }
             }
         }
@@ -208,6 +235,7 @@ class MainActivity : Activity() {
 
     // ---------- window / lifecycle ----------
     private fun hideBars() {
+        try {
         if (Build.VERSION.SDK_INT >= 30) {
             window.setDecorFitsSystemWindows(false)
             window.insetsController?.let {
@@ -220,6 +248,7 @@ class MainActivity : Activity() {
                 View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or
                 View.SYSTEM_UI_FLAG_LAYOUT_STABLE
         }
+        } catch (_: Exception) {}
     }
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {

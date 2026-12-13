@@ -12,7 +12,8 @@
 
     <application
         android:allowBackup="false"
-        android:label="Phantom Toolkit"
+        android:icon="@mipmap/ic_launcher"
+        android:label="Hacking Toolkit"
         android:theme="@android:style/Theme.Material.NoActionBar">
         <activity
             android:name=".MainActivity"

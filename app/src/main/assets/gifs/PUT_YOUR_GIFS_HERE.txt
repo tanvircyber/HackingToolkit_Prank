@@ -1,0 +1,1 @@
+Drop your cat .gif files in this folder (6-10 files, under ~2 MB each). They are found automatically.

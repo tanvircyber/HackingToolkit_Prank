@@ -57,15 +57,43 @@ body.gl{animation:gl .14s infinite}
 @keyframes gp{from{transform:scale(0) rotate(var(--r,0deg));opacity:0}to{transform:scale(1) rotate(var(--r,0deg));opacity:1}}
 #ban{position:absolute;left:0;right:0;top:0;z-index:2;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px;background:rgba(0,0,0,.65);text-align:center;font-size:13px;color:#fff}
 #ban a{color:var(--g);text-decoration:underline;padding:4px}
+#boot{align-items:center;justify-content:center;text-align:center;overflow:hidden}
+#rain{position:absolute;inset:0;width:100%;height:100%;opacity:.28}
+#bc{position:relative;z-index:1;width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;gap:10px}
+#logo{width:104px;height:104px;filter:drop-shadow(0 0 14px rgba(0,255,156,.7));animation:pl 2.4s ease-in-out infinite}
+@keyframes pl{50%{filter:drop-shadow(0 0 26px rgba(0,255,156,1));transform:scale(1.05)}}
+#bh{font-size:26px}#bs{color:#6fa592;font-size:12px;letter-spacing:.12em}
+.bar2{width:100%;height:8px;border-radius:5px;background:#0e1c21;overflow:hidden;margin-top:14px}
+#bf{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g),var(--c));box-shadow:0 0 12px var(--g);transition:width .25s}
+#bm{font-size:12px;color:var(--c);min-height:18px}
+#bl{width:100%;text-align:left;font-size:11px;color:#4c7a69;min-height:92px;overflow:hidden}#bl b{color:var(--g);font-weight:400}
+#gate{width:100%;border:1px solid var(--r);border-radius:8px;padding:12px;background:rgba(255,56,96,.08);display:flex;flex-direction:column;gap:10px}
+#gate p{margin:0;color:#ffb3c1}#gate[hidden],#enter[hidden]{display:none}#enter{animation:pl 1.6s infinite}
+#endv{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:3;padding:12px 26px;border:1px solid #fff;border-radius:99px;background:rgba(0,0,0,.6);color:#fff;font-weight:700;letter-spacing:.08em;display:none}
+#end a.big{display:block;text-decoration:none;text-align:center;color:#03130c;width:auto;padding:14px 28px}
+#end a.alt{background:none;border:1px solid var(--g);color:var(--g)}
+footer a{color:var(--g);text-decoration:underline}
 </style></head><body>
 
-<div id="boot" class="scr on"><pre id="bt"></pre><button id="enter" class="big" hidden>TAP TO ENTER</button></div>
+<div id="boot" class="scr on">
+  <canvas id="rain"></canvas>
+  <div id="bc">
+    <svg id="logo" viewBox="0 0 100 100" fill="none" stroke="#00ff9c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polygon points="50,6 88,28 88,72 50,94 12,72 12,28"/><path d="M34 42 L48 52 L34 62 M54 64 H68"/></svg>
+    <h1 id="bh">HACKING<span>TOOLKIT</span></h1>
+    <div id="bs">v2.4.1 · made by Tanvir</div>
+    <div class="bar2"><i id="bf"></i></div>
+    <div id="bm">initialising …</div>
+    <div id="bl"></div>
+    <div id="gate" hidden><p id="gm"></p><button id="gb" class="big">GRANT ACCESS</button></div>
+    <button id="enter" class="big" hidden>TAP TO ENTER</button>
+  </div>
+</div>
 
 <div id="home" class="scr">
-  <h1>Hacking<span>TOOLKIT</span></h1>
+  <h1>HACKING<span>TOOLKIT</span></h1>
   <div class="chips"><b>root ✓</b><b>wlan0mon ✓</b><b>hci0 ✓</b></div>
   <div id="grid"></div>
-  <footer>9 modules loaded · v2.4.1 · authorized testing only</footer>
+  <footer>Made by Tanvir · <a href="https://tanvircyber.github.io">tanvircyber.github.io</a></footer>
 </div>
 
 <div id="tool" class="scr">
@@ -82,7 +110,8 @@ body.gl{animation:gl .14s infinite}
 <div id="vid"><video id="v" src="rick.mp4" playsinline preload="auto"></video>
   <div id="gifs"></div>
   <div id="ban">😎 You just got Rickrolled by Tanvir · <a href="https://tanvircyber.github.io">tanvircyber.github.io</a></div>
-  <div id="end"><div>😎 You just got Rickrolled<br>by Tanvir</div><a href="https://tanvircyber.github.io">tanvircyber.github.io</a><button class="big" onclick="location.reload()">AGAIN?</button></div>
+  <button id="endv">END VIDEO</button>
+  <div id="end"><div>😎 You just got Rickrolled<br>by Tanvir</div><a href="https://tanvircyber.github.io">tanvircyber.github.io</a><a class="big alt" href="https://tanvircyber.github.io/hacking-toolkit">🔧 See how I made this</a><button class="big" onclick="location.reload()">AGAIN?</button></div>
   <div id="tap">TAP TO CONTINUE</div></div>
 
 <script>
@@ -113,6 +142,10 @@ ph:[['Enabling monitor mode',4,['* Killing conflicting processes','+ wlan0 → w
 tg:[['Redmi Note 11','@mac','-44'],['iPhone 13','@mac','-52'],['Samsung Smart TV','@mac','-58'],['DESKTOP-K2L9','@mac','-61'],['Realme C21','@mac','-70'],['Xiaomi Mi Box','@mac','-75']],
 ph:[['Spoofing gateway BSSID',4,['* Cloning router MAC','+ BSSID spoofed']],['Flooding deauth → {t}',14,[...R(6,'* Sent 1024 deauth frames → @mac'),'! Target reassociated, boosting TX power',...R(3,'* Sent 2048 deauth frames → @mac')]],
 ['Amplifying burst',8,['* Burst mode x16','* Disassoc + deauth interleaved','+ Target RSSI dropping']],['Holding {t} offline',10,['* Reassociation attempt blocked','* Reassociation attempt blocked','+ Target not responding']],['Verifying disconnect',6,['* Probe request: no reply','+ {t} disconnected']]],ok:'{t} KICKED'},
+{n:'WiFi Jammer',ic:'🚫',cat:'wifi',d:'Block WiFi signals nearby',sb:'SCAN NETWORKS',sl:['* Enabling monitor mode','* Sweeping 2.4 / 5 GHz'],pk:'Tap a network to jam',go:'START JAMMING',st:['Noise pkts/s',2000,12000],vz:'radar',
+tg:[['GP-Fiber_2.4G','WPA2 · ch6','-41'],['Link3_Home_5G','WPA2 · ch36','-48'],['Walton_Fiber','WPS · ch1','-55'],['TP-Link_A4F2','WPA2 · ch3','-67'],['AndroidAP_7731','WPA2 · ch9','-73']],
+ph:[['Locking onto {t}',5,['* Reading beacon interval','* Channel locked','+ Target BSSID @mac']],['Calibrating noise generator',7,['* Spectrum sweep','* Measuring noise floor: -92 dBm','+ Calibrated']],
+['Flooding channel',16,[...R(7,'* Noise burst @pin pkts'),'! Target retransmitting, raising power',...R(5,'* Noise burst @pin pkts')]],['Raising TX power',8,['* +3 dB','* +3 dB','+ Max power reached']],['Verifying signal loss',8,['* Probe response: none','* Beacon loss detected','+ {t} unreachable']]],ok:'{t} SIGNAL JAMMED'},
 {n:'WPS PIN Cracker',ic:'🔢',cat:'wifi',d:'Brute-force WPS PINs',sb:'FIND WPS ROUTERS',sl:['* Scanning for WPS-enabled APs'],pk:'Tap a router',go:'CRACK PIN',st:['PINs tried',1,9],
 tg:[['Link3_Home_5G','WPS 2.0 · unlocked','-48'],['Walton_Fiber','WPS 1.0 · unlocked','-55'],['Tenda_8C21','WPS 2.0 · unlocked','-64'],['ACS_Net_Home','WPS 1.0 · locked?','-71']],
 ph:[['Associating with {t}',4,['* Sending auth request','+ Associated']],['Testing PINs',24,['* Trying PIN @pin',...R(16,'* Trying PIN @pin'),'! AP rate-limiting detected','* Trying PIN @pin']],
@@ -141,7 +174,8 @@ tg:[['MD5','32 chars','5f4d…'],['SHA-256','64 chars','8c69…'],['WPA2 PMKID',
 ph:[['Loading GPU kernels',5,['* CUDA device #1: RTX 4090','* Compiling kernels','+ Kernels ready']],['Dictionary attack',14,['+ 14,344,391 words loaded',...R(11,'* @pw')]],['Rule-based mutation',12,[...R(9,'* @pw'),'! Candidate space exhausted for rule set','* Next rule: best64.rule']],
 ['Brute-force mask ?a?a?a?a?a?a',16,[...R(13,'* @pw'),'* 62% of keyspace done']],['Recovering plaintext',6,['* Candidate hit','* Verifying','+ Plaintext recovered']]],ok:'HASH CRACKED'}];
 
-[0,2,3,4].forEach(i=>T[i].real='wifi');[5,6].forEach(i=>T[i].real='bt'); /* Deauth, IP Tracker, Cracker stay dummy */
+const RW=['Wifite','WiFi Jammer','WPS PIN Cracker','Evil Twin','Handshake Capture'],RB=['BT Jammer','Speaker Hijack'];
+T.forEach(t=>{if(RW.includes(t.n))t.real='wifi';if(RB.includes(t.n))t.real='bt'}); /* Deauth, IP Tracker, Cracker stay dummy */
 /* ---------- ui ---------- */
 let cur,sel,state=0,bi=0,dots=[];
 const scr=id=>{document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id==id))};
@@ -186,8 +220,14 @@ async function reveal(){const f=$('#fx');f.style.display='flex';f.style.color='v
  f.style.color='var(--r)';f.innerHTML='⚠ SYSTEM ALERT<br><small style="font-size:.45em">kernel panic: unexpected payload</small>';document.body.classList.add('gl');S.alarm();S.glitch();await sleep(1700);
  f.textContent='';f.style.background='#000';S.glitch();await sleep(1100);document.body.classList.remove('gl');f.style.display='none';play()}
 function play(){const w=$('#vid'),v=$('#v');w.style.display='block';try{(w.requestFullscreen||w.webkitRequestFullscreen).call(w)}catch(e){}
- v.onerror=()=>{location.href='https://www.youtube.com/watch?v=dQw4w9WgXcQ'};v.onplaying=startGifs;v.onended=()=>{stopGifs();$('#ban').style.display='none';$('#end').style.display='flex'};v.onpause=()=>{if(!v.ended&&!v.seeking)v.play().catch(()=>{})};
+ v.onerror=()=>{location.href='https://www.youtube.com/watch?v=dQw4w9WgXcQ'};v.onplaying=()=>{startGifs();armEnd()};v.onended=finish;v.onpause=()=>{if(!v.ended&&!v.seeking)v.play().catch(()=>{})};
  v.play().catch(()=>{$('#tap').style.display='flex';$('#tap').onclick=()=>{$('#tap').style.display='none';v.play()}})}
+
+/* ---------- end-video button (appears 15 s into the video) ---------- */
+let et=null;
+function armEnd(){if(et)return;et=setTimeout(()=>{$('#endv').style.display='block'},15000)}
+function finish(){const v=$('#v');v.onpause=null;try{v.pause()}catch(e){}clearTimeout(et);stopGifs();$('#ban').style.display='none';$('#endv').style.display='none';$('#end').style.display='flex'}
+$('#endv').onclick=finish;
 
 /* ---------- cat gifs scattered while the video plays ---------- */
 const GIFS=['gifs/cat1.gif','gifs/cat2.gif','gifs/cat3.gif']; /* edit to match the file names in your gifs folder; the Android app can also supply the list */
@@ -199,8 +239,25 @@ function startGifs(){if(gt)return;try{if(window.Android&&Android.gifs){const l=J
  drop();gt=setInterval(drop,650)}
 function stopGifs(){clearInterval(gt);gt=null;$('#gifs').innerHTML=''}
 
-/* ---------- boot ---------- */
-(async()=>{build();const L=['Hacking TOOLKIT v2.4.1','','[*] checking root access ... OK','[*] loading kernel modules ... OK','[*] wlan0 monitor mode capable ... OK','[*] bluetooth hci0 ... OK','[*] loading 9 modules ...','[+] READY',''];
- for(const l of L){$('#bt').textContent+=l+'\n';await sleep(rnd(250,600))}$('#enter').hidden=false;
+/* ---------- boot screen + location gate ---------- */
+function startRain(){const c=$('#rain'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const n=Math.floor(c.width/16),y=Array(n).fill(0).map(()=>rnd(-50,0)|0),ch='01ABCDEF<>/{}$#';
+ const id=setInterval(()=>{if(!$('#boot').classList.contains('on')){clearInterval(id);return}
+  x.fillStyle='rgba(4,7,10,.12)';x.fillRect(0,0,c.width,c.height);x.fillStyle='#00ff9c';x.font='14px monospace';
+  y.forEach((v,i)=>{x.fillText(ch[Math.random()*ch.length|0],i*16,v*16);y[i]=v*16>c.height&&Math.random()>.975?0:v+1})},60)}
+const getSt=()=>{try{return JSON.parse(Android.status())}catch(e){return null}};
+const stOk=s=>!s||(s.perm&&s.on);
+async function permGate(){if(!(window.Android&&Android.status)||stOk(getSt()))return;
+ $('#gate').hidden=false;$('#gb').onclick=()=>{au();Android.grant()};
+ await new Promise(res=>{let id;const upd=()=>{const s=getSt();if(stOk(s)){clearInterval(id);res();return}
+  $('#gm').textContent=!s.perm?'⚠ Location and Nearby devices access is required for live scanning.':'⚠ Location is turned off. Turn it on to scan nearby networks.';
+  $('#gb').textContent=!s.perm?'GRANT ACCESS':'TURN ON LOCATION'};
+  upd();id=setInterval(upd,800);try{if(!getSt().perm)Android.grant()}catch(e){}});
+ $('#gate').hidden=true}
+(async()=>{build();startRain();
+ const steps=['root access','kernel modules','wlan0 monitor mode','bluetooth hci0',...T.map(t=>t.n)];let n=0;
+ for(const s of steps){$('#bm').textContent='▸ '+(n<4?'checking ':'loading ')+s+' …';await sleep(rnd(220,420));n++;$('#bf').style.width=(n/steps.length*100)+'%';
+  const l=document.createElement('div');l.innerHTML='<b>[ OK ]</b> '+s;$('#bl').appendChild(l);while($('#bl').children.length>6)$('#bl').firstChild.remove()}
+ $('#bm').textContent='✔ '+T.length+' modules loaded';await sleep(700);
+ await permGate();$('#enter').hidden=false;
  $('#enter').onclick=()=>{au();S.start();scr('home')}})();
 </script></body></html>
