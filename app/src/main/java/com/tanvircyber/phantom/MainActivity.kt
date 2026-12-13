@@ -40,9 +40,9 @@ class MainActivity : Activity() {
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        hideBars()
         web = WebView(this).apply { setBackgroundColor(Color.BLACK) }
         setContentView(web)
+        hideBars()
         web.settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
