@@ -65,7 +65,6 @@ Requirements: Android 8.0+ (API 26). The debug APK is installable directly. Allo
 - **Suspense length**: change the `K` multiplier at the top of the script in `index.html`. Higher means longer attacks.
 - **Modules**: each tool is one object in the `T` array (targets, phases, log lines, success text). Phases are `[title, seconds, [log lines]]`.
 - **Log tokens**: `{t}` is the selected target, and `@mac`, `@ip`, `@pw` and `@pin` generate random values.
-- **Credits and links**: search for `Tanvir` and `tanvircyber.github.io` in `index.html`.
 
 ## Permissions (and why)
 
